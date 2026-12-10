@@ -14,11 +14,13 @@ From the source:
 - **Runtime dependencies**: `ffi`, `meta`, `plugin_platform_interface`. `plugin_platform_interface` needs only `meta`, which is what made dropping Flutter possible (commit `8397162`).
 - **The input-source token format is part of the published contract** — changing it breaks saved tokens; see [input-source token](input-source-token.md).
 - **A raised floor here becomes the downstream consumer's floor** (issue #28, "Further Notes"; maintainer named `flutter_password_input` there).
+- **A tag push publishes.** `.github/workflows/publish.yml` calls `dart-lang/setup-dart`'s reusable `publish.yml@v1` on a `v<major>.<minor>.<patch>` tag: a dry-run, the archive, then the publish in the `pub.dev` GitHub environment, which waits for the maintainer's approval. pub.dev accepts it only because its admin page names this repository, the tag pattern `v{{version}}` and that environment, so the tag must equal `pubspec.yaml`'s `version` (dart.dev *Automated publishing*, 2026-11-18). It installs no Flutter (`use-flutter: false`), as CI does not for the package. A manual run (`workflow_dispatch`) builds and checks the archive without publishing (`test-run`).
 
 ## Code
 - `pubspec.yaml` — `environment`, `platforms`, `dependencies`, `dev_dependencies`, `version`
 - `CHANGELOG.md`
 - `analysis_options.yaml`
+- `.github/workflows/publish.yml`
 - `.github/dependabot.yml` — **None.** It does not exist yet; #28 describes it.
 
 ## Reference behaviour
